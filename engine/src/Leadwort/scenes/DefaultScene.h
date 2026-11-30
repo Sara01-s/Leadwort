@@ -14,7 +14,7 @@ namespace Leadwort::Scenes {
 	    void Create() override {
 			Core::Entity* water { CreateEntity("Water") };
 	    	water->GetTransform().SetLocalScale(Vec3(1000.0f, 1.0f, 1000.0f));
-	    	water->GetTransform().SetLocalPosition(Vec3(0.0f, -2.8f, 0.0f));
+	    	water->GetTransform().SetLocalPosition(Vec3(0.0f, -2.0f, 0.0f));
 			auto* mr { water->AddComponent<Components::MeshRenderer>() };
 			const auto waterShader { AssetManagement::EngineAssets::GetShader("shaders/shd_water.glsl") };
 			const auto waterMaterial { AssetManagement::EngineAssets::CreateMaterial(waterShader) };
@@ -24,6 +24,7 @@ namespace Leadwort::Scenes {
 			const auto modelParent { CreateEntity("Scenery") };
 			const auto model { AssetManagement::EngineAssets::GetModel("models/model_scene.glb") };
 			model->Instantiate(*modelParent);
+	    	modelParent->GetTransform().SetLocalScale(Vec3(-1.0f, 1.0f, 1.0f));
 
 	        // Main Camera
 	        {
@@ -35,7 +36,7 @@ namespace Leadwort::Scenes {
 	            auto* cam = e->AddComponent<Components::Camera>();
 	            cam->CullingMask = Utils::Layers::EVERYTHING & ~Utils::Layers::SCENE;
 				cam->Background = Components::Camera::SkyBox {
-					.Sky = CreateUnique<Rendering::Skybox>("textures/skyboxes/tex_sky.exr")
+					.Sky = CreateUnique<Rendering::Skybox>("textures/skyboxes/tex_clouds_2k.exr")
 				};
 	        }
 
@@ -45,13 +46,14 @@ namespace Leadwort::Scenes {
 	            e->tag = Core::Tags::SCENE_CAMERA;
 	            e->GetTransform().SetWorldPosition(Vec3(5.0f, 2.5f, -5.0f));
 
-	            e->AddComponent<Components::Behaviours::FirstPersonController>();
+	            auto* fpc { e->AddComponent<Components::Behaviours::FirstPersonController>() };
+				fpc->MoveSpeed = 5.0f;
 				auto* a { e->AddComponent<Components::Camera>() };
 				// a->Background = Components::Camera::SolidColor {
 				// 	.Color = Color::Gray35()
 				// };
 				a->Background = Components::Camera::SkyBox {
-					.Sky = CreateUnique<Rendering::Skybox>("textures/skyboxes/tex_sky.exr")
+					.Sky = CreateUnique<Rendering::Skybox>("textures/skyboxes/tex_clouds_2k.exr")
 				};
 	        }
 

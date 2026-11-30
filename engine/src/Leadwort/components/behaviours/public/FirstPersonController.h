@@ -11,12 +11,12 @@ namespace Leadwort::Components::Behaviours {
 		using Input = Systems::Input;
 	public:
 		LW_REFLECT(FirstPersonController,
-			LW_FIELD(Float, moveSpeed, "Move Speed"),
-			LW_FIELD(Float, lookSensitivity, "Sensitivity")
+			LW_FIELD(Float, MoveSpeed, "Move Speed"),
+			LW_FIELD(Float, LookSensitivity, "Sensitivity")
 		)
 
-	    float moveSpeed       { 20.0f };
-	    float lookSensitivity { 0.15f };
+	    float MoveSpeed       { 20.0f };
+	    float LookSensitivity { 0.15f };
 
 	    void Start() override {
 	        m_Rotation = GetTransform().GetLocalRotation();
@@ -37,8 +37,8 @@ namespace Leadwort::Components::Behaviours {
 
 	        // Mouse rotation
 	        const auto mouseDelta  { Input::Mouse::GetDelta() };
-	        const float yawDelta   { mouseDelta.x * lookSensitivity };
-	        const float pitchDelta { mouseDelta.y * lookSensitivity };
+	        const float yawDelta   { mouseDelta.x * LookSensitivity };
+	        const float pitchDelta { mouseDelta.y * LookSensitivity };
 
 	        const Quat qYaw   { Quat::FromAngleAxis(yawDelta,   Vec3::Up()) };
 	        const Quat qPitch { Quat::FromAngleAxis(pitchDelta, Vec3::Right()) };
@@ -64,7 +64,7 @@ namespace Leadwort::Components::Behaviours {
 	        if (Input::Keyboard::IsPressed(Systems::Key::Q)) moveDirection.y -= 1.0f;
 
 	        if (moveDirection.LengthSquared() > 0.0001f) {
-	           const auto velocity = moveDirection.Normalized() * moveSpeed * Core::Time::GetDeltaTime();
+	           const auto velocity = moveDirection.Normalized() * MoveSpeed * Core::Time::GetDeltaTime();
 	           GetTransform().SetWorldPosition(GetTransform().GetWorldPosition() + velocity);
 	        }
 	    }

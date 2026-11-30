@@ -2,4 +2,5 @@ vcpkg_installed
 engine/cmake-build-debug
 engine/cmake-build-release
 engine/cmake-build-relwithdebinfo
+engine/cmake-build-debug-mingw
 .idea
